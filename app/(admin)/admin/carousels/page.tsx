@@ -96,64 +96,66 @@ export default function CarouselsPage() {
           No slides yet. Add one to get started.
         </div>
       ) : (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th className={styles.th} style={{ width: 40 }}></th>
-              <th className={styles.th}>Image</th>
-              <th className={styles.th}>Title</th>
-              <th className={styles.th}>Time</th>
-              <th className={styles.th}>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {slides.map((slide, index) => (
-              <tr
-                key={slide.id}
-                draggable
-                onDragStart={() => handleDragStart(index)}
-                onDragEnter={() => handleDragEnter(index)}
-                onDragEnd={handleDragEnd}
-                onDragOver={(e) => e.preventDefault()}
-                className={styles.draggableRow}
-              >
-                <td className={styles.td}>
-                  <span className={styles.dragHandle}>⠿</span>
-                </td>
-                <td className={styles.td}>
-                  <Image
-                    src={slide.imageUrl}
-                    alt={slide.title}
-                    width={60}
-                    height={40}
-                    className={styles.thumbnail}
-                  />
-                </td>
-                <td className={styles.td}>{slide.title}</td>
-                <td className={styles.td}>{slide.time}</td>
-                <td className={styles.td}>
-                  <div className={styles.actions}>
-                    <button
-                      className={styles.editButton}
-                      onClick={() =>
-                        router.push(`/admin/carousels/${slide.id}`)
-                      }
-                    >
-                      Edit
-                    </button>
-                    <button
-                      className={styles.deleteButton}
-                      onClick={() => handleDelete(slide.id)}
-                      disabled={deleting === slide.id}
-                    >
-                      {deleting === slide.id ? "..." : "Delete"}
-                    </button>
-                  </div>
-                </td>
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th className={styles.th} style={{ width: 40 }}></th>
+                <th className={styles.th}>Image</th>
+                <th className={styles.th}>Title</th>
+                <th className={styles.th}>Time</th>
+                <th className={styles.th}>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {slides.map((slide, index) => (
+                <tr
+                  key={slide.id}
+                  draggable
+                  onDragStart={() => handleDragStart(index)}
+                  onDragEnter={() => handleDragEnter(index)}
+                  onDragEnd={handleDragEnd}
+                  onDragOver={(e) => e.preventDefault()}
+                  className={styles.draggableRow}
+                >
+                  <td className={styles.td}>
+                    <span className={styles.dragHandle}>⠿</span>
+                  </td>
+                  <td className={styles.td}>
+                    <Image
+                      src={slide.imageUrl}
+                      alt={slide.title}
+                      width={60}
+                      height={40}
+                      className={styles.thumbnail}
+                    />
+                  </td>
+                  <td className={styles.td}>{slide.title}</td>
+                  <td className={styles.td}>{slide.time}</td>
+                  <td className={styles.td}>
+                    <div className={styles.actions}>
+                      <button
+                        className={styles.editButton}
+                        onClick={() =>
+                          router.push(`/admin/carousels/${slide.id}`)
+                        }
+                      >
+                        Edit
+                      </button>
+                      <button
+                        className={styles.deleteButton}
+                        onClick={() => handleDelete(slide.id)}
+                        disabled={deleting === slide.id}
+                      >
+                        {deleting === slide.id ? "..." : "Delete"}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

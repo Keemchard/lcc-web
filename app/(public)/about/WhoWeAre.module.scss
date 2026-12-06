@@ -398,80 +398,14 @@
   }
 }
 
-// ── Leadership ───────────────────────────────────────────
-.leaderSection {
+// ── Organizational Chart ─────────────────────────────────
+.orgSection {
   background: $bg-dark-section;
 }
 
-.leaderHeader {
+.orgHeader {
   text-align: center;
-  margin-bottom: 3.5rem;
-}
-
-.leaderGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-
-  @media (max-width: 1023px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 639px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.leaderCard {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: $radius-md;
-  overflow: hidden;
-  transition: background $transition-default;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .leaderPhoto {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    background: $blue-800;
-    @include flex-center;
-
-    .leaderInitials {
-      font-size: $text-5xl;
-      color: $blue-300;
-      font-weight: $font-regular;
-    }
-  }
-
-  .leaderInfo {
-    padding: 1.5rem;
-
-    .leaderName {
-      font-size: $text-lg;
-      font-weight: $font-semibold;
-      color: $color-text-inverse;
-      margin-bottom: $space-1;
-    }
-
-    .leaderRole {
-      font-size: $text-xs;
-      font-weight: $font-semibold;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: $blue-400;
-      margin-bottom: $space-3;
-      display: block;
-    }
-
-    .leaderBio {
-      font-size: $text-sm;
-      color: $blue-200;
-      line-height: 1.75;
-    }
-  }
+  margin-bottom: 3rem;
 }
 
 // ── Join CTA ─────────────────────────────────────────────

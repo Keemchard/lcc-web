@@ -6,6 +6,9 @@
   margin-bottom: $space-6;
   border-bottom: 1px solid $border-light;
   padding-bottom: $space-1;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
 }
 
 .filterTab {

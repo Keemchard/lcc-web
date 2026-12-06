@@ -2,10 +2,9 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifyToken, getUserRole } from "@/lib/auth/session";
 import { adminDb } from "@/lib/firebase/admin";
-import AdminSidebar from "@/components/AdminSidebar/AdminSidebar";
+import AdminShell from "@/components/AdminSidebar/AdminShell";
 import SessionGuard from "@/components/AdminSidebar/SessionGuard";
 import { AuthProvider } from "@/lib/auth/context";
-import styles from "./Admin.module.scss";
 
 export default async function AdminLayout({
   children,
@@ -34,11 +33,8 @@ export default async function AdminLayout({
 
   return (
     <AuthProvider>
-      <div className={styles.adminLayout}>
-        <SessionGuard />
-        <AdminSidebar user={adminUser} />
-        <main className={styles.adminContent}>{children}</main>
-      </div>
+      <SessionGuard />
+      <AdminShell user={adminUser}>{children}</AdminShell>
     </AuthProvider>
   );
 }

@@ -11,9 +11,13 @@ const ACTIVITY_EVENTS = ["mousedown", "keydown", "scroll", "touchstart"];
 
 export default function SessionGuard() {
   const router = useRouter();
-  const lastActivity = useRef(Date.now());
+  const lastActivity = useRef<number>(0);
   const idleTimer = useRef<ReturnType<typeof setTimeout>>(null);
   const authReady = useRef(false);
+
+  useEffect(() => {
+    lastActivity.current = Date.now();
+  }, []);
 
   const logout = useCallback(async () => {
     await fetch("/api/auth/logout", { method: "POST" });

@@ -99,68 +99,70 @@ export default function ServiceTimesPage() {
           No service times yet. Add one to get started.
         </div>
       ) : (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th className={styles.th} style={{ width: 40 }}></th>
-              <th className={styles.th}>Image</th>
-              <th className={styles.th}>Title</th>
-              <th className={styles.th}>Time</th>
-              <th className={styles.th}>Location</th>
-              <th className={styles.th}>Speaker</th>
-              <th className={styles.th}>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {services.map((service, index) => (
-              <tr
-                key={service.id}
-                draggable
-                onDragStart={() => handleDragStart(index)}
-                onDragEnter={() => handleDragEnter(index)}
-                onDragEnd={handleDragEnd}
-                onDragOver={(e) => e.preventDefault()}
-                className={styles.draggableRow}
-              >
-                <td className={styles.td}>
-                  <span className={styles.dragHandle}>⠿</span>
-                </td>
-                <td className={styles.td}>
-                  <Image
-                    src={service.imageUrl}
-                    alt={service.title}
-                    width={60}
-                    height={40}
-                    className={styles.thumbnail}
-                  />
-                </td>
-                <td className={styles.td}>{service.title}</td>
-                <td className={styles.td}>{service.time}</td>
-                <td className={styles.td}>{service.location}</td>
-                <td className={styles.td}>{service.speaker}</td>
-                <td className={styles.td}>
-                  <div className={styles.actions}>
-                    <button
-                      className={styles.editButton}
-                      onClick={() =>
-                        router.push(`/admin/service-times/${service.id}`)
-                      }
-                    >
-                      Edit
-                    </button>
-                    <button
-                      className={styles.deleteButton}
-                      onClick={() => handleDelete(service.id)}
-                      disabled={deleting === service.id}
-                    >
-                      {deleting === service.id ? "..." : "Delete"}
-                    </button>
-                  </div>
-                </td>
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th className={styles.th} style={{ width: 40 }}></th>
+                <th className={styles.th}>Image</th>
+                <th className={styles.th}>Title</th>
+                <th className={styles.th}>Time</th>
+                <th className={styles.th}>Location</th>
+                <th className={styles.th}>Speaker</th>
+                <th className={styles.th}>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {services.map((service, index) => (
+                <tr
+                  key={service.id}
+                  draggable
+                  onDragStart={() => handleDragStart(index)}
+                  onDragEnter={() => handleDragEnter(index)}
+                  onDragEnd={handleDragEnd}
+                  onDragOver={(e) => e.preventDefault()}
+                  className={styles.draggableRow}
+                >
+                  <td className={styles.td}>
+                    <span className={styles.dragHandle}>⠿</span>
+                  </td>
+                  <td className={styles.td}>
+                    <Image
+                      src={service.imageUrl}
+                      alt={service.title}
+                      width={60}
+                      height={40}
+                      className={styles.thumbnail}
+                    />
+                  </td>
+                  <td className={styles.td}>{service.title}</td>
+                  <td className={styles.td}>{service.time}</td>
+                  <td className={styles.td}>{service.location}</td>
+                  <td className={styles.td}>{service.speaker}</td>
+                  <td className={styles.td}>
+                    <div className={styles.actions}>
+                      <button
+                        className={styles.editButton}
+                        onClick={() =>
+                          router.push(`/admin/service-times/${service.id}`)
+                        }
+                      >
+                        Edit
+                      </button>
+                      <button
+                        className={styles.deleteButton}
+                        onClick={() => handleDelete(service.id)}
+                        disabled={deleting === service.id}
+                      >
+                        {deleting === service.id ? "..." : "Delete"}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

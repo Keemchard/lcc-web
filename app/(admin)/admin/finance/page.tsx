@@ -447,88 +447,90 @@ export default function FinanceListPage() {
               No finance reports yet. Create one to get started.
             </div>
           ) : (
-            <table className={adminStyles.table}>
-              <thead>
-                <tr>
-                  <th className={adminStyles.th}>Period</th>
-                  <th className={adminStyles.th}>Type</th>
-                  <th
-                    className={adminStyles.th}
-                    style={{ textAlign: "right" }}
-                  >
-                    Total income
-                  </th>
-                  <th
-                    className={adminStyles.th}
-                    style={{ textAlign: "right" }}
-                  >
-                    Total expenses
-                  </th>
-                  <th
-                    className={adminStyles.th}
-                    style={{ textAlign: "right" }}
-                  >
-                    Balance
-                  </th>
-                  <th className={adminStyles.th}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map((report) => {
-                  const totals = computeTotals(report);
-                  return (
-                    <tr key={report.id}>
-                      <td className={adminStyles.td}>
-                        {MONTHS[report.month]} {report.year}
-                      </td>
-                      <td className={adminStyles.td}>
-                        <span
-                          className={`${styles.typeBadge} ${report.type === "receipts" ? styles.typeReceipts : styles.typeBuilding}`}
+            <div className={adminStyles.tableWrapper}>
+              <table className={adminStyles.table}>
+                <thead>
+                  <tr>
+                    <th className={adminStyles.th}>Period</th>
+                    <th className={adminStyles.th}>Type</th>
+                    <th
+                      className={adminStyles.th}
+                      style={{ textAlign: "right" }}
+                    >
+                      Total income
+                    </th>
+                    <th
+                      className={adminStyles.th}
+                      style={{ textAlign: "right" }}
+                    >
+                      Total expenses
+                    </th>
+                    <th
+                      className={adminStyles.th}
+                      style={{ textAlign: "right" }}
+                    >
+                      Balance
+                    </th>
+                    <th className={adminStyles.th}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((report) => {
+                    const totals = computeTotals(report);
+                    return (
+                      <tr key={report.id}>
+                        <td className={adminStyles.td}>
+                          {MONTHS[report.month]} {report.year}
+                        </td>
+                        <td className={adminStyles.td}>
+                          <span
+                            className={`${styles.typeBadge} ${report.type === "receipts" ? styles.typeReceipts : styles.typeBuilding}`}
+                          >
+                            {report.type === "receipts"
+                              ? "Receipts"
+                              : "Building"}
+                          </span>
+                        </td>
+                        <td
+                          className={`${adminStyles.td} ${styles.amountCell}`}
                         >
-                          {report.type === "receipts"
-                            ? "Receipts"
-                            : "Building"}
-                        </span>
-                      </td>
-                      <td
-                        className={`${adminStyles.td} ${styles.amountCell}`}
-                      >
-                        {formatPHP(totals.totalCashAvailable)}
-                      </td>
-                      <td
-                        className={`${adminStyles.td} ${styles.amountCell}`}
-                      >
-                        {formatPHP(totals.totalExpenses)}
-                      </td>
-                      <td
-                        className={`${adminStyles.td} ${styles.amountCell}`}
-                      >
-                        {formatPHP(totals.balanceToForward)}
-                      </td>
-                      <td className={adminStyles.td}>
-                        <div className={adminStyles.actions}>
-                          <button
-                            className={adminStyles.editButton}
-                            onClick={() =>
-                              router.push(`/admin/finance/${report.id}`)
-                            }
-                          >
-                            View
-                          </button>
-                          <button
-                            className={adminStyles.deleteButton}
-                            onClick={() => handleDelete(report.id)}
-                            disabled={deleting === report.id}
-                          >
-                            {deleting === report.id ? "..." : "Delete"}
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                          {formatPHP(totals.totalCashAvailable)}
+                        </td>
+                        <td
+                          className={`${adminStyles.td} ${styles.amountCell}`}
+                        >
+                          {formatPHP(totals.totalExpenses)}
+                        </td>
+                        <td
+                          className={`${adminStyles.td} ${styles.amountCell}`}
+                        >
+                          {formatPHP(totals.balanceToForward)}
+                        </td>
+                        <td className={adminStyles.td}>
+                          <div className={adminStyles.actions}>
+                            <button
+                              className={adminStyles.editButton}
+                              onClick={() =>
+                                router.push(`/admin/finance/${report.id}`)
+                              }
+                            >
+                              View
+                            </button>
+                            <button
+                              className={adminStyles.deleteButton}
+                              onClick={() => handleDelete(report.id)}
+                              disabled={deleting === report.id}
+                            >
+                              {deleting === report.id ? "..." : "Delete"}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       )}

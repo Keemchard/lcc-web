@@ -17,6 +17,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./WhoWeAre.module.scss";
 import Footer from "@/components/Footer/Footer";
+import OrgChart from "@/components/OrgChart/OrgChart";
 
 const coreValues = [
   {
@@ -75,23 +76,6 @@ const beliefs = [
     id: 6,
     title: "The Return of Christ",
     body: "We believe in the personal, visible, and bodily return of the Lord Jesus Christ to establish His eternal kingdom.",
-  },
-];
-
-const leaders = [
-  {
-    id: 1,
-    initials: "RS",
-    name: "Rev. Raffy Salvador",
-    role: "Senior Pastor",
-    bio: "Leading LCC in worship, teaching, and pastoral care as the church continues to grow and serve the community of Tanza, Cavite.",
-  },
-  {
-    id: 2,
-    initials: "RD",
-    name: "Rev. Robert De Guzman",
-    role: "Associate Pastor",
-    bio: "Shepherding the congregation through prayer meetings, Dawn Watch, and outreach Bible studies across the neighborhoods of Tanza.",
   },
 ];
 
@@ -330,39 +314,25 @@ const WhoWeAre: FC = () => {
         </div>
       </section>
 
-      {/* ── Leadership ────────────────────────────────── */}
-      <section className={`${styles.section} ${styles.leaderSection}`}>
+      {/* ── Organizational Chart ─────────────────────────── */}
+      <section className={`${styles.section} ${styles.orgSection}`}>
         <div className={styles.inner}>
-          <div className={styles.leaderHeader}>
+          <div className={styles.orgHeader}>
             <span className={styles.eyebrow} style={{ color: "#9dbde0" }}>
-              The team
+              Structure &amp; Leadership
             </span>
             <h2 className={`${styles.sectionTitle} ${styles.light}`}>
-              Our leadership
+              Organizational Chart
             </h2>
             <div className={styles.divider} />
             <p className={`${styles.sectionDesc} ${styles.light}`}>
-              Our pastors are committed to serving, shepherding, and equipping
-              the church for every good work.
+              Our church leadership and ministries operate under the lordship of
+              Christ, working together in unity to shepherd the congregation,
+              serve the community, and advance God&apos;s Kingdom.
             </p>
           </div>
 
-          <div className={styles.leaderGrid}>
-            {leaders.map((leader) => (
-              <div key={leader.id} className={styles.leaderCard}>
-                <div className={styles.leaderPhoto}>
-                  <span className={styles.leaderInitials}>
-                    {leader.initials}
-                  </span>
-                </div>
-                <div className={styles.leaderInfo}>
-                  <h3 className={styles.leaderName}>{leader.name}</h3>
-                  <span className={styles.leaderRole}>{leader.role}</span>
-                  <p className={styles.leaderBio}>{leader.bio}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <OrgChart />
         </div>
       </section>
 

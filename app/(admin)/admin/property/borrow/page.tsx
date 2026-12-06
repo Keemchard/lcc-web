@@ -139,60 +139,62 @@ export default function BorrowLogPage() {
       ) : filtered.length === 0 ? (
         <div className={adminStyles.emptyState}>No borrow records yet.</div>
       ) : (
-        <table className={adminStyles.table}>
-          <thead>
-            <tr>
-              <th className={adminStyles.th}>Item</th>
-              <th className={adminStyles.th}>Borrower</th>
-              <th className={adminStyles.th}>Purpose</th>
-              <th className={adminStyles.th}>Date out</th>
-              <th className={adminStyles.th}>Date returned</th>
-              <th className={adminStyles.th}>Status</th>
-              <th className={adminStyles.th}>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((b) => (
-              <tr key={b.id}>
-                <td className={adminStyles.td}>{b.assetName}</td>
-                <td className={adminStyles.td}>{b.borrower}</td>
-                <td className={adminStyles.td}>{b.purpose}</td>
-                <td className={adminStyles.td}>{b.dateOut}</td>
-                <td className={adminStyles.td}>{b.dateReturned || "—"}</td>
-                <td className={adminStyles.td}>
-                  <span
-                    className={styles.conditionBadge}
-                    style={{
-                      backgroundColor:
-                        b.status === "Borrowed" ? "#f59e0b" : "#16a34a",
-                    }}
-                  >
-                    {b.status}
-                  </span>
-                </td>
-                <td className={adminStyles.td}>
-                  <div className={adminStyles.actions}>
-                    {b.status === "Borrowed" && (
-                      <button
-                        className={adminStyles.editButton}
-                        onClick={() => handleReturn(b.id)}
-                      >
-                        Return
-                      </button>
-                    )}
-                    <button
-                      className={adminStyles.deleteButton}
-                      onClick={() => handleDelete(b.id)}
-                      disabled={deleting === b.id}
-                    >
-                      {deleting === b.id ? "..." : "Delete"}
-                    </button>
-                  </div>
-                </td>
+        <div className={adminStyles.tableWrapper}>
+          <table className={adminStyles.table}>
+            <thead>
+              <tr>
+                <th className={adminStyles.th}>Item</th>
+                <th className={adminStyles.th}>Borrower</th>
+                <th className={adminStyles.th}>Purpose</th>
+                <th className={adminStyles.th}>Date out</th>
+                <th className={adminStyles.th}>Date returned</th>
+                <th className={adminStyles.th}>Status</th>
+                <th className={adminStyles.th}>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filtered.map((b) => (
+                <tr key={b.id}>
+                  <td className={adminStyles.td}>{b.assetName}</td>
+                  <td className={adminStyles.td}>{b.borrower}</td>
+                  <td className={adminStyles.td}>{b.purpose}</td>
+                  <td className={adminStyles.td}>{b.dateOut}</td>
+                  <td className={adminStyles.td}>{b.dateReturned || "—"}</td>
+                  <td className={adminStyles.td}>
+                    <span
+                      className={styles.conditionBadge}
+                      style={{
+                        backgroundColor:
+                          b.status === "Borrowed" ? "#f59e0b" : "#16a34a",
+                      }}
+                    >
+                      {b.status}
+                    </span>
+                  </td>
+                  <td className={adminStyles.td}>
+                    <div className={adminStyles.actions}>
+                      {b.status === "Borrowed" && (
+                        <button
+                          className={adminStyles.editButton}
+                          onClick={() => handleReturn(b.id)}
+                        >
+                          Return
+                        </button>
+                      )}
+                      <button
+                        className={adminStyles.deleteButton}
+                        onClick={() => handleDelete(b.id)}
+                        disabled={deleting === b.id}
+                      >
+                        {deleting === b.id ? "..." : "Delete"}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {/* New borrow modal */}

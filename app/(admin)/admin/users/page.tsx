@@ -82,51 +82,53 @@ export default function UsersPage() {
           {pending.length === 0 ? (
             <div className={styles.emptyState}>No pending users.</div>
           ) : (
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th className={styles.th}>Name</th>
-                  <th className={styles.th}>Email</th>
-                  <th className={styles.th}>Signed Up</th>
-                  <th className={styles.th}>Status</th>
-                  <th className={styles.th}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pending.map((user) => (
-                  <tr key={user.id}>
-                    <td className={styles.td}>{user.displayName}</td>
-                    <td className={styles.td}>{user.email}</td>
-                    <td className={styles.td}>
-                      {user.createdAt
-                        ? formatDate(user.createdAt._seconds)
-                        : "—"}
-                    </td>
-                    <td className={styles.td}>
-                      <span className={styles.statusPending}>Pending</span>
-                    </td>
-                    <td className={styles.td}>
-                      <div className={styles.actions}>
-                        <button
-                          className={styles.approveButton}
-                          onClick={() => handleAction(user.id, "approve")}
-                          disabled={actionLoading === user.id}
-                        >
-                          Approve
-                        </button>
-                        <button
-                          className={styles.rejectButton}
-                          onClick={() => handleAction(user.id, "reject")}
-                          disabled={actionLoading === user.id}
-                        >
-                          Reject
-                        </button>
-                      </div>
-                    </td>
+            <div className={styles.tableWrapper}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th className={styles.th}>Name</th>
+                    <th className={styles.th}>Email</th>
+                    <th className={styles.th}>Signed Up</th>
+                    <th className={styles.th}>Status</th>
+                    <th className={styles.th}>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {pending.map((user) => (
+                    <tr key={user.id}>
+                      <td className={styles.td}>{user.displayName}</td>
+                      <td className={styles.td}>{user.email}</td>
+                      <td className={styles.td}>
+                        {user.createdAt
+                          ? formatDate(user.createdAt._seconds)
+                          : "—"}
+                      </td>
+                      <td className={styles.td}>
+                        <span className={styles.statusPending}>Pending</span>
+                      </td>
+                      <td className={styles.td}>
+                        <div className={styles.actions}>
+                          <button
+                            className={styles.approveButton}
+                            onClick={() => handleAction(user.id, "approve")}
+                            disabled={actionLoading === user.id}
+                          >
+                            Approve
+                          </button>
+                          <button
+                            className={styles.rejectButton}
+                            onClick={() => handleAction(user.id, "reject")}
+                            disabled={actionLoading === user.id}
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
 
           <h2
@@ -143,30 +145,32 @@ export default function UsersPage() {
           {admins.length === 0 ? (
             <div className={styles.emptyState}>No admins yet.</div>
           ) : (
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th className={styles.th}>Name</th>
-                  <th className={styles.th}>Email</th>
-                  <th className={styles.th}>Role</th>
-                </tr>
-              </thead>
-              <tbody>
-                {admins.map((user) => (
-                  <tr key={user.id}>
-                    <td className={styles.td}>{user.displayName}</td>
-                    <td className={styles.td}>{user.email}</td>
-                    <td className={styles.td}>
-                      <span className={styles.statusApproved}>
-                        {user.role === "supreme_admin"
-                          ? "Supreme Admin"
-                          : "Admin"}
-                      </span>
-                    </td>
+            <div className={styles.tableWrapper}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th className={styles.th}>Name</th>
+                    <th className={styles.th}>Email</th>
+                    <th className={styles.th}>Role</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {admins.map((user) => (
+                    <tr key={user.id}>
+                      <td className={styles.td}>{user.displayName}</td>
+                      <td className={styles.td}>{user.email}</td>
+                      <td className={styles.td}>
+                        <span className={styles.statusApproved}>
+                          {user.role === "supreme_admin"
+                            ? "Supreme Admin"
+                            : "Admin"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       )}

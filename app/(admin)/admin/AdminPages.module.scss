@@ -5,6 +5,18 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: $space-6;
+  gap: $space-4;
+  flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    .addButton {
+      width: 100%;
+      text-align: center;
+    }
+  }
 }
 
 .pageTitle {
@@ -13,13 +25,22 @@
   color: $color-text-heading;
 }
 
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  background: $white;
+  margin-bottom: $space-6;
+  border: 1px solid $border-light;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
-  border-radius: $radius-md;
-  overflow: hidden;
-  box-shadow: $shadow-sm;
   background: $white;
+  min-width: 600px;
 }
 
 .th {
@@ -142,6 +163,12 @@
   box-shadow: $shadow-md;
   padding: $space-8;
   max-width: 640px;
+  width: 100%;
+
+  @media (max-width: 640px) {
+    padding: $space-5 $space-4;
+    border-radius: $radius-sm;
+  }
 }
 
 .formGroup {
@@ -185,6 +212,16 @@
   display: flex;
   gap: $space-3;
   margin-top: $space-6;
+  flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    flex-direction: column-reverse;
+
+    > * {
+      width: 100%;
+      text-align: center;
+    }
+  }
 }
 
 .submitButton {
@@ -342,7 +379,11 @@
   gap: $space-6;
   margin-top: $space-6;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
     grid-template-columns: 1fr;
   }
 }

@@ -54,67 +54,69 @@ export default function HistoryPage() {
       ) : entries.length === 0 ? (
         <div className={styles.emptyState}>No changes recorded yet.</div>
       ) : (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th className={styles.th}>Date</th>
-              <th className={styles.th}>Action</th>
-              <th className={styles.th}>Type</th>
-              <th className={styles.th}>Title</th>
-              <th className={styles.th}>By</th>
-              <th className={styles.th}>Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            {entries.map((entry) => (
-              <tr key={entry.id}>
-                <td className={styles.td}>
-                  <span className={styles.historyMeta}>
-                    {entry.performedAt
-                      ? formatDate(entry.performedAt)
-                      : "—"}
-                  </span>
-                </td>
-                <td className={styles.td}>
-                  <span className={badgeClass(entry.action)}>
-                    {entry.action}
-                  </span>
-                </td>
-                <td className={styles.td}>{entry.entityType}</td>
-                <td className={styles.td}>{entry.entityTitle}</td>
-                <td className={styles.td}>
-                  <span className={styles.historyMeta}>
-                    {entry.performedByEmail}
-                  </span>
-                </td>
-                <td className={styles.td}>
-                  {entry.changes && (
-                    <button
-                      className={styles.editButton}
-                      onClick={() =>
-                        setExpandedId(
-                          expandedId === entry.id ? null : entry.id
-                        )
-                      }
-                    >
-                      {expandedId === entry.id ? "Hide" : "View"}
-                    </button>
-                  )}
-                  {expandedId === entry.id && entry.changes && (
-                    <div className={styles.changesDiff}>
-                      {Object.entries(entry.changes).map(([key, val]) => (
-                        <div key={key}>
-                          <strong>{key}:</strong> {JSON.stringify(val.before)}{" "}
-                          → {JSON.stringify(val.after)}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </td>
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th className={styles.th}>Date</th>
+                <th className={styles.th}>Action</th>
+                <th className={styles.th}>Type</th>
+                <th className={styles.th}>Title</th>
+                <th className={styles.th}>By</th>
+                <th className={styles.th}>Details</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {entries.map((entry) => (
+                <tr key={entry.id}>
+                  <td className={styles.td}>
+                    <span className={styles.historyMeta}>
+                      {entry.performedAt
+                        ? formatDate(entry.performedAt)
+                        : "—"}
+                    </span>
+                  </td>
+                  <td className={styles.td}>
+                    <span className={badgeClass(entry.action)}>
+                      {entry.action}
+                    </span>
+                  </td>
+                  <td className={styles.td}>{entry.entityType}</td>
+                  <td className={styles.td}>{entry.entityTitle}</td>
+                  <td className={styles.td}>
+                    <span className={styles.historyMeta}>
+                      {entry.performedByEmail}
+                    </span>
+                  </td>
+                  <td className={styles.td}>
+                    {entry.changes && (
+                      <button
+                        className={styles.editButton}
+                        onClick={() =>
+                          setExpandedId(
+                            expandedId === entry.id ? null : entry.id
+                          )
+                        }
+                      >
+                        {expandedId === entry.id ? "Hide" : "View"}
+                      </button>
+                    )}
+                    {expandedId === entry.id && entry.changes && (
+                      <div className={styles.changesDiff}>
+                        {Object.entries(entry.changes).map(([key, val]) => (
+                          <div key={key}>
+                            <strong>{key}:</strong> {JSON.stringify(val.before)}{" "}
+                            → {JSON.stringify(val.after)}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

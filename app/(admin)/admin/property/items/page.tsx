@@ -118,57 +118,59 @@ export default function PropertyItemsPage() {
           {assets.length === 0 ? "No items yet. Add one to get started." : "No items match your filters."}
         </div>
       ) : (
-        <table className={adminStyles.table}>
-          <thead>
-            <tr>
-              <th className={adminStyles.th}>Name</th>
-              <th className={adminStyles.th}>Category</th>
-              <th className={adminStyles.th}>Qty</th>
-              <th className={adminStyles.th}>Condition</th>
-              <th className={adminStyles.th}>Location</th>
-              <th className={adminStyles.th} style={{ textAlign: "right" }}>Value</th>
-              <th className={adminStyles.th}>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((asset) => (
-              <tr key={asset.id}>
-                <td className={adminStyles.td}>{asset.name}</td>
-                <td className={adminStyles.td}>{asset.category}</td>
-                <td className={adminStyles.td}>{asset.quantity}</td>
-                <td className={adminStyles.td}>
-                  <span
-                    className={styles.conditionBadge}
-                    style={{ backgroundColor: conditionColors[asset.condition] || "#728094" }}
-                  >
-                    {asset.condition}
-                  </span>
-                </td>
-                <td className={adminStyles.td}>{asset.location}</td>
-                <td className={`${adminStyles.td} ${styles.amountCell}`}>
-                  {formatPHP(asset.value || 0)}
-                </td>
-                <td className={adminStyles.td}>
-                  <div className={adminStyles.actions}>
-                    <button
-                      className={adminStyles.editButton}
-                      onClick={() => router.push(`/admin/property/items/${asset.id}`)}
-                    >
-                      View
-                    </button>
-                    <button
-                      className={adminStyles.deleteButton}
-                      onClick={() => handleDelete(asset.id)}
-                      disabled={deleting === asset.id}
-                    >
-                      {deleting === asset.id ? "..." : "Delete"}
-                    </button>
-                  </div>
-                </td>
+        <div className={adminStyles.tableWrapper}>
+          <table className={adminStyles.table}>
+            <thead>
+              <tr>
+                <th className={adminStyles.th}>Name</th>
+                <th className={adminStyles.th}>Category</th>
+                <th className={adminStyles.th}>Qty</th>
+                <th className={adminStyles.th}>Condition</th>
+                <th className={adminStyles.th}>Location</th>
+                <th className={adminStyles.th} style={{ textAlign: "right" }}>Value</th>
+                <th className={adminStyles.th}>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filtered.map((asset) => (
+                <tr key={asset.id}>
+                  <td className={adminStyles.td}>{asset.name}</td>
+                  <td className={adminStyles.td}>{asset.category}</td>
+                  <td className={adminStyles.td}>{asset.quantity}</td>
+                  <td className={adminStyles.td}>
+                    <span
+                      className={styles.conditionBadge}
+                      style={{ backgroundColor: conditionColors[asset.condition] || "#728094" }}
+                    >
+                      {asset.condition}
+                    </span>
+                  </td>
+                  <td className={adminStyles.td}>{asset.location}</td>
+                  <td className={`${adminStyles.td} ${styles.amountCell}`}>
+                    {formatPHP(asset.value || 0)}
+                  </td>
+                  <td className={adminStyles.td}>
+                    <div className={adminStyles.actions}>
+                      <button
+                        className={adminStyles.editButton}
+                        onClick={() => router.push(`/admin/property/items/${asset.id}`)}
+                      >
+                        View
+                      </button>
+                      <button
+                        className={adminStyles.deleteButton}
+                        onClick={() => handleDelete(asset.id)}
+                        disabled={deleting === asset.id}
+                      >
+                        {deleting === asset.id ? "..." : "Delete"}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
